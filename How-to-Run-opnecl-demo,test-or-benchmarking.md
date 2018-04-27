@@ -2,7 +2,7 @@
 
 1. open the folder containing the .cpp file you want to build ("opencl demo/" or "opencl demo/benchmark" or "opencl demo/test")
 
-2. You should see makefile in the folder, open it and change boost_include_dir & clblas_include_dir & opencl_include_dir to the directory on your pc
+2. You should see makefile in the folder, open it and change boost_include_dir & clblas_include_dir & opencl_include_dir to the directories on your pc
 
 3. make sure you have the libraries clBLAS and opencl in the lib folder (on linux or cygwin in windows) 
 

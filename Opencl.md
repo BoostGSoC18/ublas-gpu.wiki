@@ -6,7 +6,8 @@ to enable using opencl you should use \#define ENABLE_OPENCL before the icnludin
 #include <boost/numeric/ublas/matrix.hpp> and initialize an opencl_device() (described in detail later)
 
 ## classes
-* opencl_device
+* **opencl_device**
+
 it is a specifier that is used to initialize a specific device and get its information once to be used in the rest of the code without redoing that anywhere again and also to allow using more than one device in the code
 
 the constructor takes unsigned int number which is the device number 

@@ -5,11 +5,15 @@ The opencl namespace is a namespace that allows boost.ublas to do computations o
 ## Why should I use it?
 
 CPU operates on data sequentially in opposite to devices like gpu (we will keep gpu as an example).
-Matrices operations like Addition, subtraction and multiplication can be done in parallel between many cores.
-Doing operations on the gpu using opencl requires some fixed overhead so it's noy suitable for doing operations on small matrices.
-But for big data the situation is totally different, because (take for example) if we have 2000x2000 matrix it takes on cpu (on my device which is core i7) about 1000,000 ms so the 200ms overhead of opencl is negligible relatively and because the gpu has much more cores it took about 1200 ms on the gpu (including copying the data back to the host).
+Matrices operations like Addition,
 
-Here's a graph to give you an idea abut the difference between the time on cpu and on gpu vs the size of matrices (in multiplying two matrices) it was done comparing perfromance between intel i7 5500u (CPU) and amd r5 255 (GPU)
+ subtraction and multiplication can be done in parallel between many cores.
+
+Doing operations on the gpu using opencl requires some fixed overhead so it's not suitable for doing operations on small matrices.
+
+But for big data the situation is totally different, because (take for example) if we have 2000x2000 matrix it takes on cpu (on my device which is core i7 5500U) about 1000,000 ms so the 200ms overhead of opencl is negligible relatively and because the gpu has much more cores it took about 1200 ms on the gpu (including copying the data back to the host).
+
+Here's a graph to give you an idea abut the difference between the time on cpu and on gpu vs the size of matrices (in multiplying two matrices) it was done comparing perfromance between intel i7 5500U (CPU) and AMD R5 255 (GPU)
 
 ![Graph comparing cpu and gpu performance with matrix size](https://i.imgur.com/ZSqBUe3.png) 
 
@@ -18,7 +22,7 @@ let's zoom out a bit to get an idea about how the performance scales with size i
 ![Graph comparing cpu and gpu performance with bigger matrix size](https://i.imgur.com/HKOJ9Ei.png)
 
 ## How to use it (Get started)
-### dependencies
+### Dependencies
 1. **opencl:** you must have opencl sdk for the device you intend to run the opencl operations on
 
 2. **clblas** you need to have the clblas library and build it on your sytem
@@ -58,7 +62,7 @@ the opencl library consists of 2 files
 1. "opencl_core.hpp" which has the classes of the library (described in details later) 
 2. "operations.hpp" which has the functions that do operations on the matrices like prod()
 
-## classes
+## Classes
 * **boost::numeric::ublas::opencl::storage**
 
 it is used as a tag to tell easily that the data of this matrix resides on a device that supports opencl
@@ -78,7 +82,7 @@ which takes a matrix already on the host and copies it to this matrix on device 
 which takes a matrix with the same size as the matrix on the device and copies the content from device to host
 
  
-## operations
+## Operations
 
 * **ublas::matrix<T, F, A> prod(ublas::matrix<T, F, A>& a, ublas::matrix<T, F, A>& b, boost::compute::command_queue& queue)**
 

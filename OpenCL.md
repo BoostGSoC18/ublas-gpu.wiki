@@ -31,9 +31,9 @@ let's zoom out a bit to get an idea about how the performance scales with size i
 
 1. at first you should go to the configuration file of boost libraries and specify the path to the dependencies as follows:
 
-using opencl : : <include>path/to/cl.h <search>path/to/library ;
+    using opencl : : <include>path/to/cl.h <search>path/to/library ;
 
-using clblas : : <include>path/to/clblas.h <search>path/to/clblas ;
+    using clblas : : <include>path/to/clblas.h <search>path/to/clblas ;
 
 2. **before** including <boost/numeric/ublas/matrix.hpp> you must use "#define ENABLE_OPENCL" to enable including opencl and clblas libraries in the matrix.hpp file
 

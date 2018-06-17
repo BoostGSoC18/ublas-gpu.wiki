@@ -75,7 +75,7 @@ it is a special case of the boost::numeric::ublas::matrix<T, L,A> class which in
 
 **void from_host(boost::numeric::ublas::matrix<T,L,A>& m , boost::compute::command_queue& queue)**
 
-which takes a matrix already on the host and copies it to this matrix on device using the command queue sent as a parameter and its device (matrix on the device must have the same size1 and size2
+which takes a matrix already on the host and copies it to this matrix on device using the command queue sent as a parameter and its device (matrix on the device must have the same size1 and size2)
 
 **void to_host(boost::numeric::ublas::matrix<T,L,A>& m, boost::compute::command_queue& queue)**
 

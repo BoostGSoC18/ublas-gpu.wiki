@@ -2,12 +2,6 @@
 
 The opencl namespace is a namespace that allows boost.ublas to do computations on matrices on the any device that supports opencl like gpu which allows for much greater performance for big data. 
 
-the opencl library consists of 2 files
-
-1. "opencl_core.hpp" which has the classes of the library (described in details later) 
-2. "operations.hpp" which has the functions that do operations on the matrices like prod()
-
-
 ## Why should I use it?
 
 CPU operates on data sequentially in opposite to devices like gpu (we will keep gpu as an example).
@@ -23,7 +17,46 @@ let's zoom out a bit to get an idea about how the performance scales with size i
 
 ![Graph comparing cpu and gpu performance with bigger matrix size](https://i.imgur.com/HKOJ9Ei.png)
 
+## How to use it (Get started)
+### dependencies
+1. **opencl:** you must have opencl sdk for the device you intend to run the opencl operations on
 
+2. **clblas** you need to have the clblas library and build it on your sytem
+
+### There are a few steps to initialize the library and make it ready use
+
+1. at first you should go to the configuration file of boost libraries and specify the path to the dependencies as follows:
+
+using opencl : : <include>path/to/cl.h <search>path/to/library ;
+
+using clblas : : <include>path/to/clblas.h <search>path/to/clblas ;
+
+2. **before** including <boost/numeric/ublas/matrix.hpp> you must use "#define ENABLE_OPENCL" to enable including opencl and clblas libraries in the matrix.hpp file
+
+
+3. at the begining of your code you should declare boost::numeric::ublas::opencl::library lib;
+    
+    to gain its contructor and destructor which initialize the clblas library
+
+
+4. determine which device you want to use and use its context and command queue at the operations like:
+   
+    compute::device device = compute::system::devices().at(DEVICE_NUMBER_ON_THE_SYSTEM);
+
+    compute::context context(device);
+
+    compute::command_queue queue(context, device);
+
+
+**congrats all the steps are finished and the library is ready to be used**
+
+
+# Architecture
+
+the opencl library consists of 2 files
+
+1. "opencl_core.hpp" which has the classes of the library (described in details later) 
+2. "operations.hpp" which has the functions that do operations on the matrices like prod()
 
 ## classes
 * **boost::numeric::ublas::opencl::storage**

@@ -1,34 +1,62 @@
 # opencl namespace
 
-The opencl name space is a name space that allow boost.ublas to do computations on matrices on the gpu which allows for much greater performance for big data 
+The opencl namespace is a namespace that allows boost.ublas to do computations on matrices on the any device that supports opencl like gpu which allows for much greater performance for big data. 
 
-to enable using opencl you should use \#define ENABLE_OPENCL before the icnluding of 
-#include <boost/numeric/ublas/matrix.hpp> and initialize an opencl_device() (described in detail later)
+the opencl library consists of 2 files
+
+1. "opencl_core.hpp" which has the classes of the library (described in details later) 
+2. "operations.hpp" which has the functions that do operations on the matrices like prod()
+
+
+## Why should I use it?
+
+CPU operates on data sequentially in opposite to devices like gpu (we will keep gpu as an example).
+Matrices operations like Addition, subtraction and multiplication can be done in parallel between many cores.
+Doing operations on the gpu using opencl requires some fixed overhead so it's noy suitable for doing operations on small matrices.
+But for big data the situation is totally different, because (take for example) if we have 2000x2000 matrix it takes on cpu (on my device which is core i7) about 1000,000 ms so the 200ms overhead of opencl is negligible relatively and because the gpu has much more cores it took about 1200 ms on the gpu (including copying the data back to the host).
+
+Here's a graph to give you an idea abut the difference between the time on cpu and on gpu vs the size of matrices (in multiplying two matrices) it was done comparing perfromance between intel i7 5500u (CPU) and amd r5 255 (GPU)
+
+![Graph comparing cpu and gpu performance with matrix size](https://i.imgur.com/ZSqBUe3.png) 
+
+let's zoom out a bit to get an idea about how the performance scales with size in both cases
+
+![Graph comparing cpu and gpu performance with bigger matrix size](https://i.imgur.com/HKOJ9Ei.png)
+
+
 
 ## classes
-* **opencl_device**
+* **boost::numeric::ublas::opencl::storage**
 
-it is a specifier that is used to initialize a specific device and get its information once to be used in the rest of the code without redoing that anywhere again and also to allow using more than one device in the code
+it is used as a tag to tell easily that the data of this matrix resides on a device that supports opencl
 
-the constructor takes unsigned int number which is the device number 
+* **boost::numeric::ublas::matrix<T, L, opencl::storage>**
+
+it is a special case of the boost::numeric::ublas::matrix<T, L,A> class which indicates that the data of this matrix is not on the host, but on a device that supports opencl.
+
+**it supports some functions like:**
+
+**void from_host(boost::numeric::ublas::matrix<T,L,A>& m , boost::compute::command_queue& queue)**
+
+which takes a matrix already on the host and copies it to this matrix on device using the command queue sent as a parameter and its device (matrix on the device must have the same size1 and size2
+
+**void to_host(boost::numeric::ublas::matrix<T,L,A>& m, boost::compute::command_queue& queue)**
+
+which takes a matrix with the same size as the matrix on the device and copies the content from device to host
 
  
-## Functions
+## operations
 
-* **ublas::matrix<T, F, A> prod(ublas::matrix<T, F, A>& a, ublas::matrix<T, F, A>& b, opencl_device cl_device)**
+* **ublas::matrix<T, F, A> prod(ublas::matrix<T, F, A>& a, ublas::matrix<T, F, A>& b, boost::compute::command_queue& queue)**
 
-it takes two matrices that are originally not on the gpu and moves them to the gpu multiplies them on the cl_device and return the results
+it takes two matrices that are originally not on the gpu and moves them to the gpu multiplies them on the queue and return the results
 
-* **void prod(ublas::matrix<T, F, A>& a, ublas::matrix<T, F, A>& b, ublas::matrix<T, F, A>& result, opencl_device& cl_device)**
+* **void prod(ublas::matrix<T, F, A>& a, ublas::matrix<T, F, A>& b, ublas::matrix<T, F, A>& result, boost::compute::command_queue& queue)**
 
-does the same as the previous function but takes a refrence to the result matrix as input
+does the same as the previous function but takes a refrence to the result matrix as input and puts the result values in it
 
-* **void copy_to_gpu(ublas::matrix<T, F, A>& m, compute::vector<T>& v, compute::command_queue& queue)**
+* **void prod(ublas::matrix<T, F, opencl::storage>& a, ublas::matrix<T, F, opencl::storage>& b, ublas::matrix<T, F, opencl::storage>& result, boost::compute::command_queue& queue)**
 
-this function takes a ublas::matrix and moves it to the device that has the command_queue sent as a parameter and executes the copying on the same command queue
+does the same as the previous function but the 3 matrices a , b & result are all **not** on the host, but all of them are on the same device and the queue is of the same device too (it doesn't involve copying data to or from host, so it's much faster) 
 
-## Tests
-in ublas test folder a file called "test_opencl.cpp" is used to test the opencl prod() function against the normal ublas prod() and compare the results
 
-## Benchmarking
-bench6 is used to benchmark the opencl::prod() function

@@ -56,6 +56,12 @@ let's zoom out a bit to get an idea about how the performance scales with size i
 
 **congrats all the steps are finished and the library is ready to be used**
 
+### How to generate a similar graph for your device vs cpu
+* build the file prod.cpp (in folder bench6 in benchmarks) by running b2.exe in that folder
+* run the output program
+* it will generate 3 files having the size vs time for (cpu , your device with copying back to host, your device without copying back to host)
+* run the plot.py (you will find it in folder bench6 too) in the folder where the output 3 files exist
+* you got your graph! 
 
 # Architecture
 

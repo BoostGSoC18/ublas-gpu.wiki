@@ -31,9 +31,11 @@ let's zoom out a bit to get an idea about how the performance scales with size i
 
 1. at first you should go to the configuration file of boost libraries and specify the path to the dependencies as follows:
 
+```
     using opencl : : <include>path/to/cl.h <search>path/to/library ;
 
     using clblas : : <include>path/to/clblas.h <search>path/to/clblas ;
+```
 
 2. **before** including <boost/numeric/ublas/matrix.hpp> you must use "#define ENABLE_OPENCL" to enable including opencl and clblas libraries in the matrix.hpp file
 
@@ -44,13 +46,13 @@ let's zoom out a bit to get an idea about how the performance scales with size i
 
 
 4. determine which device you want to use and use its context and command queue at the operations like:
-   
+   ```
     compute::device device = compute::system::devices().at(DEVICE_NUMBER_ON_THE_SYSTEM);
 
     compute::context context(device);
 
     compute::command_queue queue(context, device);
-
+   ```
 
 **congrats all the steps are finished and the library is ready to be used**
 

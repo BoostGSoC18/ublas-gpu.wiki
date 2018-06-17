@@ -65,35 +65,41 @@ the opencl library consists of 2 files
 ## Classes
 * **boost::numeric::ublas::opencl::storage**
 
-it is used as a tag to tell easily that the data of this matrix resides on a device that supports opencl
+    it is used as a tag to tell easily that the data of this matrix resides on a device that supports opencl
 
 * **boost::numeric::ublas::matrix<T, L, opencl::storage>**
 
-it is a special case of the boost::numeric::ublas::matrix<T, L,A> class which indicates that the data of this matrix is not on the host, but on a device that supports opencl.
+    it is a special case of the boost::numeric::ublas::matrix<T, L,A> class which indicates that the data of this 
+    matrix is not on the host, but on a device that supports opencl.
 
 **it supports some functions like:**
 
 **void from_host(boost::numeric::ublas::matrix<T,L,A>& m , boost::compute::command_queue& queue)**
 
-which takes a matrix already on the host and copies it to this matrix on device using the command queue sent as a parameter and its device (matrix on the device must have the same size1 and size2)
+    which takes a matrix already on the host and copies it to this matrix on device using the command queue sent 
+    as a parameter and its device (matrix on the device must have the same size1 and size2)
 
 **void to_host(boost::numeric::ublas::matrix<T,L,A>& m, boost::compute::command_queue& queue)**
 
-which takes a matrix with the same size as the matrix on the device and copies the content from device to host
+    which takes a matrix with the same size as the matrix on the device and copies the content from device to host
 
  
 ## Operations
 
 * **ublas::matrix<T, F, A> prod(ublas::matrix<T, F, A>& a, ublas::matrix<T, F, A>& b, boost::compute::command_queue& queue)**
 
-it takes two matrices that are originally not on the gpu and moves them to the gpu multiplies them on the queue and return the results
+    it takes two matrices that are originally not on the gpu and moves them to the gpu multiplies them on the  
+    queue and return the results
 
 * **void prod(ublas::matrix<T, F, A>& a, ublas::matrix<T, F, A>& b, ublas::matrix<T, F, A>& result, boost::compute::command_queue& queue)**
 
-does the same as the previous function but takes a refrence to the result matrix as input and puts the result values in it
+    does the same as the previous function but takes a refrence to the result matrix as input and puts the result 
+    values in it
 
 * **void prod(ublas::matrix<T, F, opencl::storage>& a, ublas::matrix<T, F, opencl::storage>& b, ublas::matrix<T, F, opencl::storage>& result, boost::compute::command_queue& queue)**
 
-does the same as the previous function but the 3 matrices a , b & result are all **not** on the host, but all of them are on the same device and the queue is of the same device too (it doesn't involve copying data to or from host, so it's much faster) 
+    does the same as the previous function but the 3 matrices a , b & result are all **not** on the host, but all 
+    of them are on the same device and the queue is of the same device too (it doesn't involve copying data to 
+    or from host, so it's much faster) 
 
 

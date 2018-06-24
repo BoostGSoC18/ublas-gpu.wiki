@@ -92,8 +92,18 @@ the opencl library consists of 2 files
 
     which takes a matrix with the same size as the matrix on the device and copies the content from device to host
 
- 
+* **boost::numeric::ublas::vector<T, opencl::storage>**
+
+    it is a special case of boost::numeric::ublas::vector that works as a container for vectors on an opencl device and implements the same api as **boost::numeric::ublas::matrix<T, L, opencl::storage>**
+
 ## Operations
+
+### for operations (almost all) operations implements this api which has three overloaded functions
+1. takes 2 matrices (or vectors) already on an opencl device and outputs a matrix that is still on the same device
+2. takes two matrices (or vectors) on host and copies them to device and then do the operation and copy the result back to host
+3. as (2) but returns the result as a return value
+
+** Here's prod function api described in details **  
 
 * **ublas::matrix<T, F, A> prod(ublas::matrix<T, F, A>& a, ublas::matrix<T, F, A>& b, boost::compute::command_queue& queue)**
 
@@ -111,4 +121,20 @@ the opencl library consists of 2 files
     of them are on the same device and the queue is of the same device too (it doesn't involve copying data to 
     or from host, so it's much faster) 
 
+### Supported operation
+1. prod 
+    * matrix-matrix multiplication
+    * matrix-vector multiplication
+    * vector-matrix multiplication
 
+2. inner product
+
+3. outer product
+
+4. almost all element wise operations as you use any boost.compute binary function with element_wise functions which includes all C language binary operators
+
+5. There are already implemented some functions which use the element_wise() function like :
+    * element_add
+    * element_sub
+    * element_prod
+    * element_div

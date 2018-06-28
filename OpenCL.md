@@ -122,29 +122,31 @@ the opencl library consists of 2 files
     or from host, so it's much faster) 
 
 ### Supported operation
-Ublas operations | opencl support
---- | --- 
-prod (matrix-matrix) | :heavy_check_mark:
-prod (matrix-vector) | :heavy_check_mark:
-prod (vector-matrix) | :heavy_check_mark:
-inner_prod | :heavy_check_mark:
-outer_prod | :heavy_check_mark:
-trans | :heavy_check_mark:
-element_prod | :heavy_check_mark:
-element_div | :heavy_check_mark:
-operator + (matrix-matrix)| :heavy_check_mark: (as element_add)
-operator + (vector-vector)| :heavy_check_mark: (as element_add)
-operator + (vector-scalar)| :x:
-operator + (matrix-scalar)| :x: 
-operator - (matrix-matrix)| :heavy_check_mark: (as element_add)
-operator - (vector-vector)| :heavy_check_mark: (as element_add)
-operator - (vector-scalar)| :x:
-operator - (matrix-scalar)| :x: 
-operator * (vector-scalar)| :x:
-operator * (matrix-scalar)| :x: 
-operator / (vector-scalar)| :x:
-operator / (matrix-scalar)| :x: 
+operations | uBLAS | ublas::opencl support | clBLAS support
+--- | --- | --- | ---
+prod (matrix-matrix) | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark:
+prod (matrix-vector) | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark:
+prod (vector-matrix) | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark:
+inner_prod | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: 
+outer_prod | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: 
+trans | :heavy_check_mark: | :heavy_check_mark: | ❌ 
+swap | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: 
+element_prod | :heavy_check_mark: | :heavy_check_mark: | ❌
+element_div | :heavy_check_mark: | :heavy_check_mark: | ❌
+operator + (matrix-matrix)| :heavy_check_mark: | :heavy_check_mark: (as element_add) | ❌
+operator + (vector-vector)| :heavy_check_mark: | :heavy_check_mark: (as element_add) | ❌
+operator + (vector-scalar)| :heavy_check_mark: | :x: | ❌
+operator + (matrix-scalar)| :heavy_check_mark: | :x: | ❌
+operator - (matrix-matrix)| :heavy_check_mark: | :heavy_check_mark: (as element_add) | ❌
+operator - (vector-vector)| :heavy_check_mark: | :heavy_check_mark: (as element_add) | ❌
+operator - (vector-scalar)| :heavy_check_mark: | :x: | ❌
+operator - (matrix-scalar)| :heavy_check_mark: | :x: | ❌
+operator * (vector-scalar)| :heavy_check_mark: | :x: | :heavy_check_mark: 
+operator * (matrix-scalar)| :heavy_check_mark: | :x: | :heavy_check_mark:  
+construct plane rotation | :x: | :x: | :heavy_check_mark: 
+apply given rotation | ⚠️ It is supported through some consecutive operations | same as uBLAS |  :heavy_check_mark: 
+norm |  :heavy_check_mark: |  :x: |  :heavy_check_mark: 
+norm2 |  :heavy_check_mark: |  :x: |  :heavy_check_mark: 
 
 
-
-**also any element wise operator is supported through element_wise function**
+**also any element wise operator is supported in ublas::opencl through element_wise function**

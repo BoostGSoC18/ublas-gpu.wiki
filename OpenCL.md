@@ -122,19 +122,29 @@ the opencl library consists of 2 files
     or from host, so it's much faster) 
 
 ### Supported operation
-1. prod 
-    * matrix-matrix multiplication
-    * matrix-vector multiplication
-    * vector-matrix multiplication
+Ublas operations | opencl support
+--- | --- 
+prod (matrix-matrix) | :heavy_check_mark:
+prod (matrix-vector) | :heavy_check_mark:
+prod (vector-matrix) | :heavy_check_mark:
+inner_prod | :heavy_check_mark:
+outer_prod | :heavy_check_mark:
+trans | :heavy_check_mark:
+element_prod | :heavy_check_mark:
+element_div | :heavy_check_mark:
+operator + (matrix-matrix)| :heavy_check_mark: (as element_add)
+operator + (vector-vector)| :heavy_check_mark: (as element_add)
+operator + (vector-scalar)| :x:
+operator + (matrix-scalar)| :x: 
+operator - (matrix-matrix)| :heavy_check_mark: (as element_add)
+operator - (vector-vector)| :heavy_check_mark: (as element_add)
+operator - (vector-scalar)| :x:
+operator - (matrix-scalar)| :x: 
+operator * (vector-scalar)| :x:
+operator * (matrix-scalar)| :x: 
+operator / (vector-scalar)| :x:
+operator / (matrix-scalar)| :x: 
 
-2. inner product
 
-3. outer product
 
-4. almost all element wise operations as you use any boost.compute binary function with element_wise functions which includes all C language binary operators
-
-5. There are already implemented some functions which use the element_wise() function like :
-    * element_add
-    * element_sub
-    * element_prod
-    * element_div
+**also any element wise operator is supported through element_wise function**

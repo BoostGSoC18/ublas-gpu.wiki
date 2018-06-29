@@ -135,14 +135,8 @@ element_prod | :heavy_check_mark: | :heavy_check_mark: | ❌
 element_div | :heavy_check_mark: | :heavy_check_mark: | ❌
 operator + (matrix-matrix)| :heavy_check_mark: | :heavy_check_mark: (as element_add) | ❌
 operator + (vector-vector)| :heavy_check_mark: | :heavy_check_mark: (as element_add) | ❌
-operator + (vector-scalar)| :heavy_check_mark: | :x: | ❌
-operator + (matrix-scalar)| :heavy_check_mark: | :x: | ❌
 operator - (matrix-matrix)| :heavy_check_mark: | :heavy_check_mark: (as element_add) | ❌
 operator - (vector-vector)| :heavy_check_mark: | :heavy_check_mark: (as element_add) | ❌
-operator - (vector-scalar)| :heavy_check_mark: | :x: | ❌
-operator - (matrix-scalar)| :heavy_check_mark: | :x: | ❌
-operator * (vector-scalar)| :heavy_check_mark: | :x: | :heavy_check_mark: 
-operator * (matrix-scalar)| :heavy_check_mark: | :x: | :heavy_check_mark:  
 construct plane rotation | :x: | :x: | :heavy_check_mark: 
 apply given rotation | ⚠️ It is supported through some consecutive operations | same as uBLAS |  :heavy_check_mark: 
 norm1 |  :heavy_check_mark: |  same as clBLAS (a_sum()) |  ⚠️ only absolute sum of values is supported (not norm_1 in case of complex numbers)

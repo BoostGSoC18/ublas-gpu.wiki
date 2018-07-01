@@ -145,7 +145,7 @@ element_scale (matrix-constant)| :x: | :heavy_check_mark: (called element_scale 
 element_scale  (vector-constant)| :x: | :heavy_check_mark: (called element_scale and not element_prod because for complex numbers result.real = v.real * constant.real , result[i].imag = v[i].imag * constant.imag) | ❌
 construct plane rotation | :x: | :x: | :heavy_check_mark: 
 apply given rotation | ⚠️ It is supported through some consecutive operations | same as uBLAS |  :heavy_check_mark: 
-norm1 |  :heavy_check_mark: |  :heavy_check_mark: (for vectors of double and floats) |  ⚠️ only absolute sum of values is supported (not norm_1 in case of complex numbers)
+norm1 |  :heavy_check_mark: |  :heavy_check_mark: (for vectors of double and float) |  ⚠️ only absolute sum of values is supported (not norm_1 in case of complex numbers)
 norm2 |  :heavy_check_mark: |  :heavy_check_mark: |  :heavy_check_mark: 
 
 

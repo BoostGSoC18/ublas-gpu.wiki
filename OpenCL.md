@@ -59,6 +59,8 @@ let's zoom out a bit to get an idea about how the performance scales with size i
 ### How to generate a similar graph for your device vs cpu
 * make sure you have set the clBLAS and OpenCL paths in the configuration file of boost to be able to build the opencl benchmarking
 * go to folder benchmarks and run the jamfile to build all the source file
+* **note:** if you want the benchmarked sizes, just open the operation's source file and edit the vector 'times' with the sizes you want
+* **note:** the sizes in case of matrix operation mean matrix(size, size) , but in case of vector it means vector(size) 
 * run the operation(s) you need to plot
 * each operation you run will produce a file contaning its benchmarking data
 * run the plot.py and pass the benchmarking-data-files paths as arguments to the file like you can pass as many files as you like 

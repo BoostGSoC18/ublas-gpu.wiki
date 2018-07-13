@@ -56,7 +56,7 @@ let's zoom out a bit to get an idea about how the performance scales with size i
 
 **congrats all the steps are finished and the library is ready to be used**
 
-### How to run beenchmarks & generate a similar graph for your device vs cpu
+### How to run benchmarks & generate a similar graph for your device vs cpu
 * make sure you have set the clBLAS and OpenCL paths in the configuration file of boost to be able to build the opencl benchmarking
 * go to folder benchmarks and run the jamfile to build all the source file
 * **note:** if you want the benchmarked sizes, just open the operation's source file and edit the vector 'times' with the sizes you want

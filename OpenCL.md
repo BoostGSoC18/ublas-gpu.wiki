@@ -57,11 +57,14 @@ let's zoom out a bit to get an idea about how the performance scales with size i
 **congrats all the steps are finished and the library is ready to be used**
 
 ### How to generate a similar graph for your device vs cpu
-* go to folder bench6 in benchmarks and open prod.cpp and set DEVICE_NUMBER to the number of the device you want to plot with cpu in your system
-* build the file prod.cpp (in folder bench6 in benchmarks) by running b2.exe in that folder
-* run the output program
-* it will generate 3 files having the size vs time for (cpu , your device with copying back to host, your device without copying back to host)
-* run the plot.py (you will find it in folder bench6 too) in the folder where the output 3 files exist
+* make sure you have set the clBLAS and OpenCL paths in the configuration file of boost to be able to build the opencl benchmarking
+* go to folder benchmarks and run the jamfile to build all the source file
+* run the operation(s) you need to plot
+* each operation you run will produce a file contaning its benchmarking data
+* run the plot.py and pass the benchmarking-data-files paths as arguments to the file like you can pass as many files as you like 
+```
+python plot.py path/to/file1 path/to/file2
+``` 
 * you got your graph! 
 
 # Architecture
@@ -74,27 +77,28 @@ the opencl library consists of 2 files
 ## Classes
 * **boost::numeric::ublas::opencl::storage**
 
-    it is used as a tag to tell easily that the data of this matrix resides on a device that supports opencl
+  it is used as a tag to tell easily that the data of this matrix resides on a device that supports opencl
 
 * **boost::numeric::ublas::matrix<T, L, opencl::storage>**
 
-    it is a special case of the boost::numeric::ublas::matrix<T, L,A> class which indicates that the data of this 
-    matrix is not on the host, but on a device that supports opencl.
+  it is a special case of the boost::numeric::ublas::matrix<T, L,A> class which indicates that the data of this 
+  matrix is not on the host, but on a device that supports opencl.
 
 **it supports some functions like:**
 
 **void from_host(boost::numeric::ublas::matrix<T,L,A>& m , boost::compute::command_queue& queue)**
 
-    which takes a matrix already on the host and copies it to this matrix on device using the command queue sent 
-    as a parameter and its device (matrix on the device must have the same size1 and size2)
+  which takes a matrix already on the host and copies it to this matrix on device using the command queue sent 
+  as a parameter and its device (matrix on the device must have the same size1 and size2)
 
 **void to_host(boost::numeric::ublas::matrix<T,L,A>& m, boost::compute::command_queue& queue)**
 
-    which takes a matrix with the same size as the matrix on the device and copies the content from device to host
+  which takes a matrix with the same size as the matrix on the device and copies the content from device to host
 
 * **boost::numeric::ublas::vector<T, opencl::storage>**
 
-    it is a special case of boost::numeric::ublas::vector that works as a container for vectors on an opencl device and implements the same api as **boost::numeric::ublas::matrix<T, L, opencl::storage>**
+  it is a special case of boost::numeric::ublas::vector that works as a container for vectors on an opencl device and 
+  implements the same api as **boost::numeric::ublas::matrix<T, L, opencl::storage>**
 
 ## Operations
 

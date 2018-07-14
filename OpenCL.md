@@ -47,7 +47,7 @@ let's zoom out a bit to get an idea about how the performance scales with size i
 
 
 3. determine which device you want to use and use its context and command queue at the operations like:
-   ```
+   ```c++
     compute::device device = compute::system::devices().at(DEVICE_NUMBER_ON_THE_SYSTEM);
 
     compute::context context(device);

@@ -27,25 +27,26 @@ let's zoom out a bit to get an idea about how the performance scales with size i
 
 2. **clblas** you need to have the clblas library and build it on your sytem
 
-### There are a few steps to initialize the library and make it ready use
+### How to setup the machine to enable the opencl ublas:
+* first you need to get the two dependencies decribed above (clBLAS & openCL)
+    * openCL : download the opencl sdk provided by your vendor
+    * clBLAS : download the library and use cmake to generate a vs solution (for example) with the options you need then build it for your device
+* you need to set their paths up in the boost configuration file as follows:
+  ```
+    using opencl : : <include>path/to/cl.h <search>path/to/openclLibrary ;
 
-1. at first you should go to the configuration file of boost libraries and specify the path to the dependencies as follows:
+    using clblas : : <include>path/to/clblas.h <search>path/to/clblasLibrary ;
 
-```
-    using opencl : : <include>path/to/cl.h <search>path/to/library ;
-
-    using clblas : : <include>path/to/clblas.h <search>path/to/clblas ;
-```
-
-2. **before** including <boost/numeric/ublas/matrix.hpp> you must use "#define ENABLE_OPENCL" to enable including opencl and clblas libraries in the matrix.hpp file
+### How to enable the opencl library functions in code:
+1. **before** including <boost/numeric/ublas/matrix.hpp> you must use "#define ENABLE_OPENCL" to enable including opencl and clblas libraries in the matrix.hpp file
 
 
-3. at the begining of your code you should declare boost::numeric::ublas::opencl::library lib;
+2. at the begining of your code you should declare boost::numeric::ublas::opencl::library lib;
     
     to gain its contructor and destructor which initialize the clblas library
 
 
-4. determine which device you want to use and use its context and command queue at the operations like:
+3. determine which device you want to use and use its context and command queue at the operations like:
    ```
     compute::device device = compute::system::devices().at(DEVICE_NUMBER_ON_THE_SYSTEM);
 
@@ -53,8 +54,10 @@ let's zoom out a bit to get an idea about how the performance scales with size i
 
     compute::command_queue queue(context, device);
    ```
+   
+4. congrats :smile: you got the opencl operations working
 
-**congrats all the steps are finished and the library is ready to be used**
+**note : this all might be unclear now, but refer to the tutorials below to get a clear understanding**
 
 ### How to run benchmarks & generate a similar graph for your device vs cpu
 * make sure you have set the clBLAS and OpenCL paths in the configuration file of boost to be able to build the opencl benchmarking

@@ -72,6 +72,10 @@ python plot.py path/to/file1 path/to/file2
 ``` 
 * you got your graph! 
 
+### How to run opencl testing
+ * make sure you have set the clBLAS and OpenCL paths in the configuration file of boost to be able to build the opencl benchmarking
+ * run the b2 in the testing folder to build tests and they will be built and run by default with the rest of the tests
+
 # Architecture
 
 the opencl library consists of 2 files
@@ -106,7 +110,7 @@ the opencl library consists of 2 files
   implements the same api as **boost::numeric::ublas::matrix<T, L, opencl::storage>**
 
 ## Operations
-
+**note:** All openCL operations are smart enough to work with any combination of row_major or column_major matrices
 ### for operations (almost all) operations implements this api which has three overloaded functions
 1. takes 2 matrices (or vectors) already on an opencl device and outputs a matrix that is still on the same device
 2. takes two matrices (or vectors) on host and copies them to device and then do the operation and copy the result back to host
@@ -159,3 +163,35 @@ norm2 |  :heavy_check_mark: |  :heavy_check_mark: |  :heavy_check_mark:
 
 
 **also any element wise operator is supported in ublas::opencl through element_wise function**
+
+## example projects
+
+### 1. using the openCL operations with copying data to gpu and copying back from it 
+
+```c++
+//enable including "opencl_core.hpp" and "operations.hpp" (must  be done before including matrix.hpp to get the opencl functionality
+#define ENABLE_OPENCL 
+#include <boost/numeric/ublas/matrix.hpp>
+
+namespace ublas = boost::numeric::ublas;
+namespace opencl = boost::numeric::ublas::opencl;
+namespace compute = boost::compute;
+
+int main()
+{
+  opencl::library lib; //to initialize the opencl api
+
+  // choose the device you want to operate on and get its context and queue
+  compute::device device = compute::system::devices().at(1); //change 1 to the device number you want or use default_device()
+  compute::context context(device);
+  compute::command_queue queue(context, device);
+
+
+  ublas::matrix<float> a(500, 500, 100); //initialize it with any value (100 for example)
+  ublas::matrix<float> b(500, 500, 100); //initialize it with any value (100 for example)
+
+
+  ublas::matrix<float> result = opencl::prod(a, b, queue); //pass the command_queue you want to execute the operation on its device
+
+}
+```

@@ -1,6 +1,6 @@
 # opencl namespace
 
-The opencl namespace is a namespace that allows boost.ublas to do computations on matrices on the any device that supports opencl like gpu which allows for much greater performance for big data. 
+The opencl namespace is a namespace that allows boost.ublas to do computations on matrices and vectors on any device that supports opencl like GPUs which allows for much greater performance for big data. 
 
 ## Why should I use it?
 

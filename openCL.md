@@ -195,3 +195,52 @@ int main()
 
 }
 ```
+
+### 2. using the openCL operations without copying data back and forth (with copying data only once to opencl device and then keep it on it to do multiple opertaions on them) 
+
+```c++
+//enable including "opencl_core.hpp" and "operations.hpp" (must  be done before including matrix.hpp to get the opencl functionality
+#define ENABLE_OPENCL 
+#include <boost/numeric/ublas/matrix.hpp>
+
+namespace ublas = boost::numeric::ublas;
+namespace opencl = boost::numeric::ublas::opencl;
+namespace compute = boost::compute;
+typedef ublas::matrix<float, ublas::basic_row_major<>, opencl::storage> device_matrix;
+typedef ublas::matrix<float> host_matrix;
+
+int main()
+{
+  opencl::library lib; //to initialize the opencl api
+
+  // choose the device you want to operate on and get its context and queue
+  compute::device device = compute::system::devices().at(1); //change 1 to the device number you want or use default_device()
+  compute::context context(device);
+  compute::command_queue queue(context, device);
+
+
+  host_matrix a(500, 500, 100); //initialize it with any value (100 for example)
+  device_matrix a_device(a, queue); //queue is the command_queue that does the copying
+
+  host_matrix b(500, 500, 100); //initialize it with any value (100 for example)
+  device_matrix b_device(b, queue); //queue is the command_queue that does the copying
+
+  //initialize result matrices on device to hold the result
+  device_matrix result_prod_device(500, 500, context);
+  device_matrix result_element_prod_device(500, 500, context);
+
+
+  //note that no data copying from or to device happen here
+  //so you can do multiple operations without copying back and forth
+  opencl::prod(a_device, b_device, result_prod_device, queue); //pass the command_queue you want to execute the operation on its device
+  opencl::element_prod(a_device, b_device, result_element_prod_device, queue); //pass the command_queue you want to execute the operation on its device
+
+
+
+  //if you want to get the data in  host matrix
+  host_matrix result_prod_host(500, 500);
+
+  result_prod_device.to_host(result_prod_host, queue);
+
+}
+``` 

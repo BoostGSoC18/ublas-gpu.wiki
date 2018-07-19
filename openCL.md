@@ -1,8 +1,16 @@
+
+### content:
+* [Why should I use it?](#why_should_i_use_it)
+* [How to use it?](#how_to_use_it)
+* [Architecture](#architecture)
+* [Operations](#operations)
+* [examples](#examples)
+
 # opencl namespace
 
 The opencl namespace is a namespace that allows boost.ublas to do computations on matrices and vectors on any device that supports opencl like GPUs, CPUs and FPGAs which allows for much greater performance for big data. 
 
-## Why should I use it?
+## <a name="why_should_i_use_it"></a> Why should I use it?
 
 CPU operates on data sequentially in opposite to devices like gpu (we will keep gpu as an example).
 Matrices operations like Addition,
@@ -21,7 +29,7 @@ let's zoom out a bit to get an idea about how the performance scales with size i
 
 ![Graph comparing cpu and gpu performance with bigger matrix size](https://i.imgur.com/HKOJ9Ei.png)
 
-## How to use it (Get started)
+## <a name="how_to_use_it"></a> How to use it (Get started)
 ### Dependencies
 1. **opencl:** you must have opencl sdk for the device you intend to run the opencl operations on
 
@@ -76,7 +84,7 @@ python plot.py path/to/file1 path/to/file2
  * make sure you have set the clBLAS and OpenCL paths in the configuration file of boost to be able to build the opencl benchmarking
  * run the b2 in the testing folder to build tests and they will be built and run by default with the rest of the tests
 
-# Architecture
+# <a name="architecture"></a> Architecture
 
 the opencl library consists of 2 files
 
@@ -109,7 +117,7 @@ the opencl library consists of 2 files
   it is a special case of boost::numeric::ublas::vector that works as a container for vectors on an opencl device and 
   implements the same api as **boost::numeric::ublas::matrix<T, L, opencl::storage>**
 
-## Operations
+## <a name="operations"></a> Operations
 **note:** All openCL operations are smart enough to work with any combination of row_major or column_major matrices
 ### for operations (almost all) operations implements this api which has three overloaded functions
 1. takes 2 matrices (or vectors) already on an opencl device and outputs a matrix that is still on the same device
@@ -164,7 +172,7 @@ norm2 |  :heavy_check_mark: |  :heavy_check_mark: |  :heavy_check_mark:
 
 **also any element wise operator is supported in ublas::opencl through element_wise function**
 
-## example projects
+## <a name="examples"></a> examples
 
 ### 1. using the openCL operations with copying data to gpu and copying back from it 
 

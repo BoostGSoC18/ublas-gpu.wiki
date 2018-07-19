@@ -142,20 +142,20 @@ prod (matrix-vector) | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_ma
 prod (vector-matrix) | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark:
 inner_prod | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: 
 outer_prod | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: 
-trans | :heavy_check_mark: | :heavy_check_mark: | ❌ 
+trans | :heavy_check_mark: | :heavy_check_mark: | :x:
 swap | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: 
-element_prod | :heavy_check_mark: | :heavy_check_mark: | ❌
-element_div | :heavy_check_mark: | :heavy_check_mark: | ❌
-operator + (matrix-matrix)| :heavy_check_mark: | :heavy_check_mark: (as element_add) | ❌
-operator + (vector-vector)| :heavy_check_mark: | :heavy_check_mark: (as element_add) | ❌
-operator + (matrix-constant)| :x: | :heavy_check_mark: (as element_add) | ❌
-operator + (vector-constant)| :x: | :heavy_check_mark: (as element_add) | ❌
-operator - (matrix-matrix)| :heavy_check_mark: | :heavy_check_mark: (as element_add) | ❌
-operator - (vector-vector)| :heavy_check_mark: | :heavy_check_mark: (as element_add) | ❌
-operator - (matrix-constant)| :x: | :heavy_check_mark: (as element_sub) | ❌
-operator - (vector-constant)| :x: | :heavy_check_mark: (as element_sub) | ❌
-element_scale (matrix-constant)| :x: | :heavy_check_mark: (called element_scale and not element_prod because for complex numbers result.real = m.real * constant.real , result(i,j).imag = m(i,j).imag * constant.imag) | ❌
-element_scale  (vector-constant)| :x: | :heavy_check_mark: (called element_scale and not element_prod because for complex numbers result.real = v.real * constant.real , result[i].imag = v[i].imag * constant.imag) | ❌
+element_prod | :heavy_check_mark: | :heavy_check_mark: | :x:
+element_div | :heavy_check_mark: | :heavy_check_mark: | :x:
+operator + (matrix-matrix)| :heavy_check_mark: | :heavy_check_mark: (as element_add) | :x:
+operator + (vector-vector)| :heavy_check_mark: | :heavy_check_mark: (as element_add) | :x:
+operator + (matrix-constant)| :x: | :heavy_check_mark: (as element_add) | :x:
+operator + (vector-constant)| :x: | :heavy_check_mark: (as element_add) | :x:
+operator - (matrix-matrix)| :heavy_check_mark: | :heavy_check_mark: (as element_add) | :x:
+operator - (vector-vector)| :heavy_check_mark: | :heavy_check_mark: (as element_add) | :x:
+operator - (matrix-constant)| :x: | :heavy_check_mark: (as element_sub) | :x:
+operator - (vector-constant)| :x: | :heavy_check_mark: (as element_sub) | :x:
+element_scale (matrix-constant)| :x: | :heavy_check_mark: (called element_scale and not element_prod because for complex numbers result.real = m.real * constant.real , result(i,j).imag = m(i,j).imag * constant.imag) | :x:
+element_scale  (vector-constant)| :x: | :heavy_check_mark: (called element_scale and not element_prod because for complex numbers result.real = v.real * constant.real , result[i].imag = v[i].imag * constant.imag) | :x:
 construct plane rotation | :x: | :x: | :heavy_check_mark: 
 apply given rotation | ⚠️ It is supported through some consecutive operations | same as uBLAS |  :heavy_check_mark: 
 norm1 |  :heavy_check_mark: |  :heavy_check_mark: (for vectors of double and float) |  ⚠️ only absolute sum of values is supported (not norm_1 in case of complex numbers)

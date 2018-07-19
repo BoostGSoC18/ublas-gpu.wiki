@@ -4,7 +4,7 @@
 * [How to use it?](#how_to_use_it)
 * [Architecture](#architecture)
 * [Operations](#operations)
-* [Examples](#examples)
+* [Example projects](#examples)
 
 # opencl namespace
 
@@ -172,7 +172,7 @@ norm2 |  :heavy_check_mark: |  :heavy_check_mark: |  :heavy_check_mark:
 
 **also any element wise operator is supported in ublas::opencl through element_wise function**
 
-## <a name="examples"></a> Examples
+## <a name="examples"></a> Example projects
 
 ### 1. using the openCL operations with copying data to gpu and copying back from it 
 

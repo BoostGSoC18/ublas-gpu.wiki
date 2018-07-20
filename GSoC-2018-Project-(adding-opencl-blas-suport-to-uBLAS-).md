@@ -16,7 +16,6 @@ We expect to see the basic matrix operations to be implemented like this. The co
 ## Proposal
 * [Proposal pdf](https://drive.google.com/file/d/1xbmfHf6tEQcNGhkZDpuvkmMZSM47BbcW/view?usp=sharing)
 
-## Implementation
 ## [documentation of the code](https://github.com/BoostGSoC18/ublas-gpu/wiki/openCL-documetation) 
 
 This documentation describes in great details: 
@@ -26,6 +25,8 @@ This documentation describes in great details:
 * [Supported operations](https://github.com/BoostGSoC18/ublas-gpu/wiki/openCL-documetation#operations)
 * [Examples](https://github.com/BoostGSoC18/ublas-gpu/wiki/openCL-documetation#examples)
 
+
+## Implementation
 
 ### The files added during the project
 * added [opencl/opencl_core.cpp](https://github.com/BoostGSoC18/ublas-gpu/blob/opencl/include/boost/numeric/ublas/opencl/opencl_core.hpp) : 

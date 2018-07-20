@@ -1,12 +1,10 @@
-## GSoC 2018 adding opencl blas suport to uBLAS 
-
 Implementation of Boost's 2018 GSoC Project: Boost.Ublas: adding opencl blas suport to uBLAS 
-### Overviews
-#### Boost​
+## Overviews
+### Boost​
 Boost is a collection of free, peer-reviewed C++ libraries. We emphasize libraries that work well with the C++ Standard Library. Boost libraries are intended to be widely useful, and usable across a broad spectrum of applications. The Boost license encourages both commercial and non-commercial use.
-#### Boost.uBLAS
+### Boost.uBLAS
 uBLAS is a C++ template class library that provides BLAS level 1, 2, 3 functionality for dense, packed and sparse matrices. The design and implementation unify mathematical notation via operator overloading and efficient code generation via expression templates.
-#### GSoC Idea
+### GSoC Idea
 * [GSoC idea](https://github.com/boostorg/boost/wiki/Boost-Google-Summer-of-Code-2018#project-3--add-multicore-and-gpu-computations-to-ublas)
 
 The project description is simple: add support of multicore parallel and GPU computations to uBlas ! The realization is not straightforward though. Boost.uBlas is CPU only. If the compilers is able to vectorize, uBlas can take benefit of it. Here we want to extend Boost to the support of parallel architecture and GPU computations to enable it to do big data or deep learning computations.
@@ -15,11 +13,11 @@ The student will have to first understand how ublas works and how it generates a
 
 We expect to see the basic matrix operations to be implemented like this. The code will have to be thoroughly documented and a tutorial document provided. We prefer quality of the implementation to exhaustivity.
 
-### Proposal
-* [Proposal](https://drive.google.com/file/d/1xbmfHf6tEQcNGhkZDpuvkmMZSM47BbcW/view?usp=sharing)
+## Proposal
+* [Proposal pdf](https://drive.google.com/file/d/1xbmfHf6tEQcNGhkZDpuvkmMZSM47BbcW/view?usp=sharing)
 
-### Implementation
-### [documentation of the addditions](https://github.com/BoostGSoC18/ublas-gpu/wiki/openCL-documetation) 
+## Implementation
+## [documentation of the addditions](https://github.com/BoostGSoC18/ublas-gpu/wiki/openCL-documetation) 
 
 
 This documentation describes in great details: 
@@ -30,7 +28,7 @@ This documentation describes in great details:
 * [Examples](https://github.com/BoostGSoC18/ublas-gpu/wiki/openCL-documetation#examples)
 
 
-#### The files added during the project
+### The files added during the project
 * added [opencl/opencl_core.cpp](https://github.com/BoostGSoC18/ublas-gpu/blob/opencl/include/boost/numeric/ublas/opencl/opencl_core.hpp) : 
 which contains the classes and the library setting up api
 
@@ -48,11 +46,11 @@ note : the new benchmarking files produce files that are plotted into graphs (fo
 
 * edited [test/Jamfile](https://github.com/BoostGSoC18/ublas-gpu/blob/opencl/test/Jamfile) and [benchmarks/Jamfile.v2](https://github.com/BoostGSoC18/ublas-gpu/blob/opencl/benchmarks/Jamfile.v2) to enable running benchmarking and tests automatically with the rest of the library
 
-#### Branch
+### Branch
 * [opencl](https://github.com/BoostGSoC18/ublas-gpu/tree/opencl)
-#### Commit List
+### Commit List
 All commits I have done can be found from here:
 * [Commit List](https://github.com/BoostGSoC18/ublas-gpu/commits/opencl)
 
-### Acknowledgement
+## Acknowledgement
 I want to thank my mentor Stefan Seefeld that supported me with all the guidance and info needed through designing and implementing the project and also I want to thank google for giving me the opportunity to contribute in such big project and improve my experience throught it

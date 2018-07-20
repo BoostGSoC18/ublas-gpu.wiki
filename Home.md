@@ -16,11 +16,40 @@ The student will have to first understand how ublas works and how it generates a
 We expect to see the basic matrix operations to be implemented like this. The code will have to be thoroughly documented and a tutorial document provided. We prefer quality of the implementation to exhaustivity.
 
 ### Proposal
-All the details of my proposal of GSoC 2017.
 * [Proposal](https://drive.google.com/file/d/1xbmfHf6tEQcNGhkZDpuvkmMZSM47BbcW/view?usp=sharing)
+
 ### Implementation
+### [documentation of the addditions](https://github.com/BoostGSoC18/ublas-gpu/wiki/openCL-documetation) 
+
+
+This documentation describes in great details: 
+* [Why should I use it?](https://github.com/BoostGSoC18/ublas-gpu/wiki/openCL-documetation#why_should_i_use_it)
+* [How to use it and how to set up your machine?](https://github.com/BoostGSoC18/ublas-gpu/wiki/openCL-documetation#how_to_use_it)
+* [Architecture](https://github.com/BoostGSoC18/ublas-gpu/wiki/openCL-documetation#architecture)
+* [Supported operations](https://github.com/BoostGSoC18/ublas-gpu/wiki/openCL-documetation#operations)
+* [Examples](https://github.com/BoostGSoC18/ublas-gpu/wiki/openCL-documetation#examples)
+
+
+#### The files added during the project
+* added [opencl/opencl_core.cpp](https://github.com/BoostGSoC18/ublas-gpu/blob/opencl/include/boost/numeric/ublas/opencl/opencl_core.hpp) : 
+which contains the classes and the library setting up api
+
+* added [opencl/operations.cpp](https://github.com/BoostGSoC18/ublas-gpu/blob/opencl/include/boost/numeric/ublas/opencl/operations.hpp) : 
+which has the implementation of all the supported operations 
+
+* added all the files in folder [test/opencl/](https://github.com/BoostGSoC18/ublas-gpu/tree/opencl/test/opencl) : 
+The files there test all the operations supported with all the data types in these operations..
+note : they are tested with each commit online using (travis CI and appveyor)
+
+* added benchmarking for all the uBLAS operations (cpu ones and opencl ones) in folder [benchmarks/](https://github.com/BoostGSoC18/ublas-gpu/tree/opencl/benchmarks) 
+(all files presented directly in the folders) and all the files in folder [benchmarks/opencl/](https://github.com/BoostGSoC18/ublas-gpu/tree/opencl/benchmarks/opencl)
+
+note : the new benchmarking files produce files that are plotted into graphs (for comparisons using [benchmarks/plot.py](https://github.com/BoostGSoC18/ublas-gpu/blob/opencl/benchmarks/plot.py) (for more infromation refer to the documentation above) 
+
+* edited [test/Jamfile](https://github.com/BoostGSoC18/ublas-gpu/blob/opencl/test/Jamfile) and [benchmarks/Jamfile.v2](https://github.com/BoostGSoC18/ublas-gpu/blob/opencl/benchmarks/Jamfile.v2) to enable running benchmarking and tests automatically with the rest of the library
+
 #### Branch
-* [Branch](https://github.com/BoostGSoC18/ublas-gpu/tree/opencl)
+* [opencl](https://github.com/BoostGSoC18/ublas-gpu/tree/opencl)
 #### Commit List
 All commits I have done can be found from here:
 * [Commit List](https://github.com/BoostGSoC18/ublas-gpu/commits/opencl)

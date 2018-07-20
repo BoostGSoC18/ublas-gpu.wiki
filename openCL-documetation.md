@@ -86,9 +86,9 @@ python plot.py path/to/file1 path/to/file2
 
 # <a name="architecture"></a> Architecture
 
-the opencl addition consists of 2 files
+the opencl namespace consists of 2 files
 
-1. "opencl_core.hpp" which has the classes of the library (described in details later) 
+1. "opencl_core.hpp" which has the classes of the namespace (described in details later) 
 2. "operations.hpp" which has the functions that do operations on the matrices like prod()
 
 ## Classes

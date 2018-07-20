@@ -17,13 +17,13 @@ We expect to see the basic matrix operations to be implemented like this. The co
 * [Proposal pdf](https://drive.google.com/file/d/1xbmfHf6tEQcNGhkZDpuvkmMZSM47BbcW/view?usp=sharing)
 
 ## Implementation
-## [documentation of the gsoc 2018 project addditions](https://github.com/BoostGSoC18/ublas-gpu/wiki/openCL-documetation) 
+## [documentation of the code](https://github.com/BoostGSoC18/ublas-gpu/wiki/openCL-documetation) 
 
 
 This documentation describes in great details: 
 * [Why should I use it?](https://github.com/BoostGSoC18/ublas-gpu/wiki/openCL-documetation#why_should_i_use_it)
 * [How to use it and how to set up your machine?](https://github.com/BoostGSoC18/ublas-gpu/wiki/openCL-documetation#how_to_use_it)
-* [Architecture](https://github.com/BoostGSoC18/ublas-gpu/wiki/openCL-documetation#architecture)
+* [The namespace architecture](https://github.com/BoostGSoC18/ublas-gpu/wiki/openCL-documetation#architecture)
 * [Supported operations](https://github.com/BoostGSoC18/ublas-gpu/wiki/openCL-documetation#operations)
 * [Examples](https://github.com/BoostGSoC18/ublas-gpu/wiki/openCL-documetation#examples)
 

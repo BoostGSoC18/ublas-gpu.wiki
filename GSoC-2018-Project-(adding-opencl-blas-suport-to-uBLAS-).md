@@ -17,7 +17,7 @@ We expect to see the basic matrix operations to be implemented like this. The co
 * [Proposal pdf](https://drive.google.com/file/d/1xbmfHf6tEQcNGhkZDpuvkmMZSM47BbcW/view?usp=sharing)
 
 ## Implementation
-## [documentation of the addditions](https://github.com/BoostGSoC18/ublas-gpu/wiki/openCL-documetation) 
+## [documentation of the gsoc 2018 project addditions](https://github.com/BoostGSoC18/ublas-gpu/wiki/openCL-documetation) 
 
 
 This documentation describes in great details: 

@@ -42,7 +42,7 @@ note : they are tested with each commit online using (travis CI and appveyor)
 * added benchmarking for all the uBLAS operations (cpu ones and opencl ones) in folder [benchmarks/](https://github.com/BoostGSoC18/ublas-gpu/tree/opencl/benchmarks) 
 (all files presented directly in the folders) and all the files in folder [benchmarks/opencl/](https://github.com/BoostGSoC18/ublas-gpu/tree/opencl/benchmarks/opencl)
 
-note : the new benchmarking files produce files that are plotted into graphs (for comparisons using [benchmarks/plot.py](https://github.com/BoostGSoC18/ublas-gpu/blob/opencl/benchmarks/plot.py) (for more infromation refer to the documentation above) 
+note : the new benchmarking files produce files that are plotted into graphs for comparisons using [benchmarks/plot.py](https://github.com/BoostGSoC18/ublas-gpu/blob/opencl/benchmarks/plot.py) (for more infromation refer to the documentation above) 
 
 * edited [test/Jamfile](https://github.com/BoostGSoC18/ublas-gpu/blob/opencl/test/Jamfile) and [benchmarks/Jamfile.v2](https://github.com/BoostGSoC18/ublas-gpu/blob/opencl/benchmarks/Jamfile.v2) to enable running benchmarking and tests automatically with the rest of the library
 

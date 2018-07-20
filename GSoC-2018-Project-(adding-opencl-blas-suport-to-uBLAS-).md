@@ -1,4 +1,4 @@
-Implementation of Boost's 2018 GSoC Project: Boost.Ublas: adding opencl blas suport to uBLAS 
+Implementation of Boost's 2018 GSoC Project -> Boost.Ublas -> adding opencl blas suport to uBLAS 
 ## Overviews
 ### Boost​
 Boost is a collection of free, peer-reviewed C++ libraries. We emphasize libraries that work well with the C++ Standard Library. Boost libraries are intended to be widely useful, and usable across a broad spectrum of applications. The Boost license encourages both commercial and non-commercial use.

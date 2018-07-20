@@ -19,11 +19,10 @@ We expect to see the basic matrix operations to be implemented like this. The co
 ## Implementation
 ## [documentation of the code](https://github.com/BoostGSoC18/ublas-gpu/wiki/openCL-documetation) 
 
-
 This documentation describes in great details: 
 * [Why should I use it?](https://github.com/BoostGSoC18/ublas-gpu/wiki/openCL-documetation#why_should_i_use_it)
 * [How to use it and how to set up your machine?](https://github.com/BoostGSoC18/ublas-gpu/wiki/openCL-documetation#how_to_use_it)
-* [The namespace architecture](https://github.com/BoostGSoC18/ublas-gpu/wiki/openCL-documetation#architecture)
+* [Classes](https://github.com/BoostGSoC18/ublas-gpu/wiki/openCL-documetation#architecture)
 * [Supported operations](https://github.com/BoostGSoC18/ublas-gpu/wiki/openCL-documetation#operations)
 * [Examples](https://github.com/BoostGSoC18/ublas-gpu/wiki/openCL-documetation#examples)
 

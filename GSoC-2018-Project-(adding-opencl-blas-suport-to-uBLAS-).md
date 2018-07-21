@@ -17,11 +17,11 @@ We expect to see the basic matrix operations to be implemented like this. The co
 Here's a link to the accepted proposal (it has the milestones too)
 * [Proposal pdf](https://drive.google.com/file/d/1xbmfHf6tEQcNGhkZDpuvkmMZSM47BbcW/view?usp=sharing)
 
-to sum it up the proposal was to add functions that does the matrix operations on any device that supports opencl and add mechanism for if the user wants to keep matrices on them to do further computations on them.. but then during the project we finished all that and extended the project to include vectors and their operations and matrix-vector operations.
+to sum it up the proposal was to add functions that does the matrix operations on any device that supports opencl and add mechanism for if the user wants to keep matrices on them to do further computations on the device.. but then during the project I finished that and extended the project to include vectors, their operations and matrix-vector operations.
 
 ## [documentation](https://github.com/BoostGSoC18/ublas-gpu/wiki/openCL-documetation) 
 
-This documentation describes in great details: 
+This documentation describes in details: 
 * [Why should I use it?](https://github.com/BoostGSoC18/ublas-gpu/wiki/openCL-documetation#why_should_i_use_it)
 * [How to use it and how to set up your machine?](https://github.com/BoostGSoC18/ublas-gpu/wiki/openCL-documetation#how_to_use_it)
 * [Classes](https://github.com/BoostGSoC18/ublas-gpu/wiki/openCL-documetation#architecture)
@@ -46,7 +46,7 @@ which contains the classes and the library setting up api
 * added [opencl/operations.cpp](https://github.com/BoostGSoC18/ublas-gpu/blob/opencl/include/boost/numeric/ublas/opencl/operations.hpp) : 
 which has the implementation of all the supported operations 
 
-* added all the files in folder [test/opencl/](https://github.com/BoostGSoC18/ublas-gpu/tree/opencl/test/opencl) : 
+* added all the files that are in [test/opencl/](https://github.com/BoostGSoC18/ublas-gpu/tree/opencl/test/opencl) : 
 The files there test all the operations supported with all the data types in these operations..
 note : they are tested with each commit online using (travis CI and appveyor)
 

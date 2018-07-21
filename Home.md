@@ -23,8 +23,8 @@ to sum it up the proposal was to add functions that does the matrix operations o
 ## [documentation](https://github.com/BoostGSoC18/ublas-gpu/wiki/openCL-documetation) 
 
 This documentation describes in details: 
-* [Why should I use it?](https://github.com/BoostGSoC18/ublas-gpu/wiki/openCL-documetation#why_should_i_use_it)
-* [How to use it and how to set up your machine?](https://github.com/BoostGSoC18/ublas-gpu/wiki/openCL-documetation#how_to_use_it)
+* [Why should I use the project additions?](https://github.com/BoostGSoC18/ublas-gpu/wiki/openCL-documetation#why_should_i_use_it)
+* [How to use them and how to set up your machine?](https://github.com/BoostGSoC18/ublas-gpu/wiki/openCL-documetation#how_to_use_it)
 * [Classes](https://github.com/BoostGSoC18/ublas-gpu/wiki/openCL-documetation#architecture)
 * [Supported operations](https://github.com/BoostGSoC18/ublas-gpu/wiki/openCL-documetation#operations)
 * [Examples](https://github.com/BoostGSoC18/ublas-gpu/wiki/openCL-documetation#examples)

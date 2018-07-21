@@ -1,4 +1,4 @@
-# GSoC 2018 Project (adding opencl blas suport to uBLAS)
+# GSoC 2018 Project Work submission (adding opencl blas suport to Boost.uBLAS)
 
 ### content:
 * [Overviews](#overviews)
@@ -20,6 +20,16 @@
 
 
 ## <a name="overviews"></a>Overviews
+
+**Student :** Fady Essam
+
+**Organization :** Boost 
+
+**Mentor :** Stefan Seefeld
+
+**Project title:** Add GPU computations to uBLAS
+
+
 ### <a name="boost"></a>Boost​
 Boost is a collection of free, peer-reviewed C++ libraries. We emphasize libraries that work well with the C++ Standard Library. Boost libraries are intended to be widely useful, and usable across a broad spectrum of applications. The Boost license encourages both commercial and non-commercial use.
 ### <a name="boost_ublas"></a>Boost.uBLAS

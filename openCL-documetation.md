@@ -17,7 +17,7 @@ Matrices operations like product (gemm which is the heart of deep learning, elem
 
 Doing operations on the gpu using opencl requires some fixed overhead so it's not suitable for doing operations on small matrices.
 
-But for big data (like for deep learning) the situation is totally different, because (take for example) if we have 2000x2000 matrix it takes on cpu (on my device which is core i7 5500U) about 1000,000 ms so the 200ms overhead of opencl is negligible relatively and because the gpu has much more cores it took about 1200 ms on the gpu (including copying the data back to the host).
+But for big data (like for deep learning) the situation is totally different, because (take for example) if we want the product of 2 2000x2000 matrices it takes on cpu (on my device which is core i7 5500U) about 1000,000 ms so the 200ms overhead of opencl is negligible relatively and because the gpu has much more cores it took about 1200 ms on the gpu (including copying the data back to the host).
 
 Here's a graph to give you an idea abut the difference between the time on cpu and on gpu vs the size of matrices (in multiplying two matrices) it was done comparing perfromance between intel i7 5500U (CPU) and AMD R5 255 (GPU)
 
@@ -31,7 +31,7 @@ let's zoom out a bit to get an idea about how the performance scales with size i
 ### Dependencies
 1. **opencl:** you must have opencl sdk for the device you intend to run the opencl operations on
 
-2. **clblas** you need to have the clblas library and build it on your sytem
+2. **clblas:** you need to have the clblas library and build it on your sytem
 
 ### How to setup the machine to enable the opencl ublas:
 * first you need to get the two dependencies decribed above (clBLAS & openCL)

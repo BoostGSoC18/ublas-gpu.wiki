@@ -73,7 +73,7 @@ let's zoom out a bit to get an idea about how the performance scales with size i
 #### Dependencies
 1. **opencl:** you must have opencl sdk for the device you intend to run the opencl operations on
 
-2. **clblas** you need to have the clblas library and build it on your sytem
+2. **clblas:** you need to have the clblas library and build it on your sytem
 
 #### How to setup the machine to enable the opencl ublas:
 * first you need to get the two dependencies decribed above (clBLAS & openCL)

@@ -1,4 +1,4 @@
-# GSoC 2018 Project Work submission (adding opencl blas suport to Boost.uBLAS)
+# GSoC 2018 Project Work submission 
 
 **Student :** Fady Essam
 

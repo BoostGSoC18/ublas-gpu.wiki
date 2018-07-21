@@ -12,14 +12,12 @@ The opencl namespace is a namespace that allows boost.ublas to do computations o
 
 ## <a name="why_should_i_use_it"></a> Why should I use it?
 
-CPU operates on data sequentially in opposite to devices like gpu (we will keep gpu as an example).
-Matrices operations like Addition,
-
- subtraction and multiplication can be done in parallel between many cores.
+The usual ublas uses CPUs, CPUs operate on data sequentially in opposite to devices like GPUs for example (we will keep gpu as an example).
+Matrices operations like product (gemm which is the heart of deep learning, elemente-wise operations and other operations) and vectors operations also can be done in parallel between many cores.
 
 Doing operations on the gpu using opencl requires some fixed overhead so it's not suitable for doing operations on small matrices.
 
-But for big data the situation is totally different, because (take for example) if we have 2000x2000 matrix it takes on cpu (on my device which is core i7 5500U) about 1000,000 ms so the 200ms overhead of opencl is negligible relatively and because the gpu has much more cores it took about 1200 ms on the gpu (including copying the data back to the host).
+But for big data (like for deep learning) the situation is totally different, because (take for example) if we have 2000x2000 matrix it takes on cpu (on my device which is core i7 5500U) about 1000,000 ms so the 200ms overhead of opencl is negligible relatively and because the gpu has much more cores it took about 1200 ms on the gpu (including copying the data back to the host).
 
 Here's a graph to give you an idea abut the difference between the time on cpu and on gpu vs the size of matrices (in multiplying two matrices) it was done comparing perfromance between intel i7 5500U (CPU) and AMD R5 255 (GPU)
 

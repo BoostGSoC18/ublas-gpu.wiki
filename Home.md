@@ -197,7 +197,6 @@ operator - (matrix-constant)| :x: | :heavy_check_mark: (as element_sub)
 operator - (vector-constant)| :x: | :heavy_check_mark: (as element_sub)
 element_scale (matrix-constant)| :x: | :heavy_check_mark: (called element_scale and not element_prod because for complex numbers result.real = m.real * constant.real , result(i,j).imag = m(i,j).imag * constant.imag)
 element_scale  (vector-constant)| :x: | :heavy_check_mark: (called element_scale and not element_prod because for complex numbers result.real = v.real * constant.real , result[i].imag = v[i].imag * constant.imag) 
-construct plane rotation | :x: | :x: 
 norm1 |  :heavy_check_mark: |  :heavy_check_mark: (for vectors of double and float) 
 norm2 |  :heavy_check_mark: |  :heavy_check_mark:
 

@@ -1,5 +1,14 @@
 # GSoC 2018 Project Work submission (adding opencl blas suport to Boost.uBLAS)
 
+**Student :** Fady Essam
+
+**Organization :** Boost 
+
+**Mentor :** Stefan Seefeld
+
+**Project title:** Add GPU computations to uBLAS
+
+
 ### content:
 * [Overviews](#overviews)
   * [Boost](#boost)
@@ -20,14 +29,6 @@
 
 
 ## <a name="overviews"></a>Overviews
-
-**Student :** Fady Essam
-
-**Organization :** Boost 
-
-**Mentor :** Stefan Seefeld
-
-**Project title:** Add GPU computations to uBLAS
 
 
 ### <a name="boost"></a>Boost​

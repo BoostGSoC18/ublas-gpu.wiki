@@ -49,7 +49,7 @@ Here's a link to the accepted proposal (it has the milestones too)
 
 to sum it up the proposal was to add functions that does the matrix operations on any device that supports opencl and add mechanism for if the user wants to keep matrices on them to do further computations on the device.. but then during the project I finished that and extended the project to include vectors, their operations and matrix-vector operations.
 
-## <a name="documentation"></a>[documentation](https://github.com/BoostGSoC18/ublas-gpu/wiki/openCL-documetation) 
+## <a name="documentation"></a>documentation
 
 ### <a name="understand_it"></a> Understand the project
 

@@ -63,7 +63,7 @@ All commits I have done can be found from here:
 * [Commit List](https://github.com/BoostGSoC18/ublas-gpu/commits/opencl)
 
 ### <a name="pull_request"></a>Pull Request and Comparison
-This is a diff comparison between the development branch and my opencl branch ( The opencl branch can be automatically merged.)
+This is a diff comparison between the development branch and my opencl branch ( The opencl branch can be **automatically merged**.)
 * [Pull request](https://github.com/BoostGSoC18/ublas-gpu/compare/develop...opencl?expand=1)
 
 ### <a name="files_added"></a>The source code added during the project

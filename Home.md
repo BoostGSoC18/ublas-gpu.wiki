@@ -14,17 +14,17 @@
   * [Boost](#boost)
   * [Boost.uBLAS](#boost_ublas)
   * [GSoC idea](#gsoc_idea)
-  * [Proposal](#Proposal)
+  * [Proposal](#proposal)
+* [Implementation](#implementation)
+  * [Branch](#branch)
+  * [Commit list](#commit_list)
+  * [The source code added during the project](#files_added)
 * [documentation](#documentation)
   * [Understand the project](#understand_it)
   * [How to use it?](#how_to_use_it)
   * [Classes](#architecture)
   * [Operations](#operations)
   * [Examples](#examples)
-* [Implementation](#implementation)
-  * [Branch](#branch)
-  * [Commit list](#commit_list)
-  * [The files added during the project](#files_added)
 * [Acknowledgement](#acknowledge)
 
 
@@ -44,11 +44,42 @@ The student will have to first understand how ublas works and how it generates a
 
 We expect to see the basic matrix operations to be implemented like this. The code will have to be thoroughly documented and a tutorial document provided. We prefer quality of the implementation to exhaustivity.
 
-## <a name="Proposal"></a>Proposal
+## <a name="proposal"></a>Proposal
 Here's a link to the accepted proposal (it has the milestones too)
 * [Proposal pdf](https://drive.google.com/file/d/1xbmfHf6tEQcNGhkZDpuvkmMZSM47BbcW/view?usp=sharing)
 
 to sum it up the proposal was to add functions that does the matrix operations on any device that supports opencl and add mechanism for if the user wants to keep matrices on them to do further computations on the device.. but then during the project I finished that and extended the project to include vectors, their operations and matrix-vector operations.
+
+
+## <a name="implementation"></a>Implementation
+
+### <a name="branch"></a>Branch
+This is the branch I was working on
+* [opencl](https://github.com/BoostGSoC18/ublas-gpu/tree/opencl)
+
+### <a name="commit_list"></a>Commit List
+All commits I have done can be found from here:
+* [Commit List](https://github.com/BoostGSoC18/ublas-gpu/commits/opencl)
+
+### <a name="files_added"></a>The source code added during the project
+* added [opencl/opencl_core.cpp](https://github.com/BoostGSoC18/ublas-gpu/blob/opencl/include/boost/numeric/ublas/opencl/opencl_core.hpp) : 
+which contains the classes and the library setting up api
+
+* added [opencl/operations.cpp](https://github.com/BoostGSoC18/ublas-gpu/blob/opencl/include/boost/numeric/ublas/opencl/operations.hpp) : 
+which has the implementation of all the supported operations 
+
+* added all the files that are in [test/opencl/](https://github.com/BoostGSoC18/ublas-gpu/tree/opencl/test/opencl) : 
+The files there test all the operations supported with all the data types in these operations..
+note : they are tested with each commit online using (travis CI and appveyor)
+
+* added benchmarking for all the uBLAS operations (cpu ones and opencl ones) in folder [benchmarks/](https://github.com/BoostGSoC18/ublas-gpu/tree/opencl/benchmarks) 
+(all files presented directly in the folders) and all the files in folder [benchmarks/opencl/](https://github.com/BoostGSoC18/ublas-gpu/tree/opencl/benchmarks/opencl)
+
+note : the new benchmarking files produce files that are plotted into graphs for comparisons using [benchmarks/plot.py](https://github.com/BoostGSoC18/ublas-gpu/blob/opencl/benchmarks/plot.py) (for more infromation refer to the documentation above) 
+
+* edited [test/Jamfile](https://github.com/BoostGSoC18/ublas-gpu/blob/opencl/test/Jamfile) and [benchmarks/Jamfile.v2](https://github.com/BoostGSoC18/ublas-gpu/blob/opencl/benchmarks/Jamfile.v2) to enable running benchmarking and tests automatically with the rest of the library
+
+
 
 ## <a name="documentation"></a>documentation
 
@@ -157,24 +188,6 @@ python plot.py path/to/file1 path/to/file2
 1. takes 2 matrices (or vectors) already on an opencl device and outputs a matrix that is still on the same device
 2. takes two matrices (or vectors) on host and copies them to device and then do the operation and copy the result back to host
 3. as (2) but returns the result as a return value
-
-** Here's prod function api described in details **  
-
-* **ublas::matrix<T, F, A> prod(ublas::matrix<T, F, A>& a, ublas::matrix<T, F, A>& b, boost::compute::command_queue& queue)**
-
-    it takes two matrices that are originally not on the gpu and moves them to the gpu multiplies them on the  
-    queue and return the results
-
-* **void prod(ublas::matrix<T, F, A>& a, ublas::matrix<T, F, A>& b, ublas::matrix<T, F, A>& result, boost::compute::command_queue& queue)**
-
-    does the same as the previous function but takes a refrence to the result matrix as input and puts the result 
-    values in it
-
-* **void prod(ublas::matrix<T, F, opencl::storage>& a, ublas::matrix<T, F, opencl::storage>& b, ublas::matrix<T, F, opencl::storage>& result, boost::compute::command_queue& queue)**
-
-    does the same as the previous function but the 3 matrices a , b & result are all **not** on the host, but all 
-    of them are on the same device and the queue is of the same device too (it doesn't involve copying data to 
-    or from host, so it's much faster) 
 
 #### Supported operation
 operations | CPU uBLAS | ublas::opencl support 
@@ -285,33 +298,6 @@ int main()
 ``` 
 
 
-## <a name="implementation"></a>Implementation
-
-### <a name="branch"></a>Branch
-This is the branch I was working on
-* [opencl](https://github.com/BoostGSoC18/ublas-gpu/tree/opencl)
-
-### <a name="commit_list"></a>Commit List
-All commits I have done can be found from here:
-* [Commit List](https://github.com/BoostGSoC18/ublas-gpu/commits/opencl)
-
-### <a name="files_added"></a>The files added during the project
-* added [opencl/opencl_core.cpp](https://github.com/BoostGSoC18/ublas-gpu/blob/opencl/include/boost/numeric/ublas/opencl/opencl_core.hpp) : 
-which contains the classes and the library setting up api
-
-* added [opencl/operations.cpp](https://github.com/BoostGSoC18/ublas-gpu/blob/opencl/include/boost/numeric/ublas/opencl/operations.hpp) : 
-which has the implementation of all the supported operations 
-
-* added all the files that are in [test/opencl/](https://github.com/BoostGSoC18/ublas-gpu/tree/opencl/test/opencl) : 
-The files there test all the operations supported with all the data types in these operations..
-note : they are tested with each commit online using (travis CI and appveyor)
-
-* added benchmarking for all the uBLAS operations (cpu ones and opencl ones) in folder [benchmarks/](https://github.com/BoostGSoC18/ublas-gpu/tree/opencl/benchmarks) 
-(all files presented directly in the folders) and all the files in folder [benchmarks/opencl/](https://github.com/BoostGSoC18/ublas-gpu/tree/opencl/benchmarks/opencl)
-
-note : the new benchmarking files produce files that are plotted into graphs for comparisons using [benchmarks/plot.py](https://github.com/BoostGSoC18/ublas-gpu/blob/opencl/benchmarks/plot.py) (for more infromation refer to the documentation above) 
-
-* edited [test/Jamfile](https://github.com/BoostGSoC18/ublas-gpu/blob/opencl/test/Jamfile) and [benchmarks/Jamfile.v2](https://github.com/BoostGSoC18/ublas-gpu/blob/opencl/benchmarks/Jamfile.v2) to enable running benchmarking and tests automatically with the rest of the library
 
 ## <a name="acknowledge"></a>Acknowledgement
 I want to thank my mentor Stefan Seefeld that supported me with all the guidance and info needed through designing and implementing the project and also I want to thank google for giving me the opportunity to contribute in such big project and improve my experience throught it

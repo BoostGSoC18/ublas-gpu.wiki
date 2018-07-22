@@ -18,6 +18,7 @@
 * [Implementation](#implementation)
   * [Branch](#branch)
   * [Commit list](#commit_list)
+  * [Pull request and Comparison](#pull_request)
   * [The source code added during the project](#files_added)
 * [documentation](#documentation)
   * [Understand the project](#understand_it)
@@ -60,6 +61,10 @@ This is the branch I was working on
 ### <a name="commit_list"></a>Commit List
 All commits I have done can be found from here:
 * [Commit List](https://github.com/BoostGSoC18/ublas-gpu/commits/opencl)
+
+### <a name="pull_request"></a>Pull Request and Comparison
+This is a diff comparison between the development branch and my opencl branch ( The opencl branch can be automatically merged.)
+* [Pull request](https://github.com/BoostGSoC18/ublas-gpu/compare/develop...opencl?expand=1)
 
 ### <a name="files_added"></a>The source code added during the project
 * added [opencl/opencl_core.cpp](https://github.com/BoostGSoC18/ublas-gpu/blob/opencl/include/boost/numeric/ublas/opencl/opencl_core.hpp) : 

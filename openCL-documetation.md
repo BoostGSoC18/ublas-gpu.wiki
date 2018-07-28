@@ -44,7 +44,7 @@ let's zoom out a bit to get an idea about how the performance scales with size i
     using clblas : : <include>path/to/clblas.h <search>path/to/clblasLibrary ;
 
 ### How to enable the opencl library functions in code:
-1. **before** including <boost/numeric/ublas/matrix.hpp> you must use "#define ENABLE_OPENCL" to enable including opencl and clblas libraries in the matrix.hpp file
+1. **before** including <boost/numeric/ublas/matrix.hpp> you must use "#define BOOST_UBLAS_ENABLE_OPENCL" to enable including opencl and clblas libraries in the matrix.hpp file
 
 
 2. at the begining of your code you should declare boost::numeric::ublas::opencl::library lib;
@@ -176,7 +176,7 @@ norm2 |  :heavy_check_mark: |  :heavy_check_mark: |  :heavy_check_mark:
 
 ```c++
 //enable including "opencl_core.hpp" and "operations.hpp" (must  be done before including matrix.hpp to get the opencl functionality
-#define ENABLE_OPENCL 
+#define BOOST_UBLAS_ENABLE_OPENCL 
 #include <boost/numeric/ublas/matrix.hpp>
 
 namespace ublas = boost::numeric::ublas;
@@ -206,7 +206,7 @@ int main()
 
 ```c++
 //enable including "opencl_core.hpp" and "operations.hpp" (must  be done before including matrix.hpp to get the opencl functionality
-#define ENABLE_OPENCL 
+#define BOOST_UBLAS_ENABLE_OPENCL
 #include <boost/numeric/ublas/matrix.hpp>
 
 namespace ublas = boost::numeric::ublas;
